@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F5F4F0">
 <title>Mi Presupuesto — Finanzas Personales</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,14 +146,79 @@ select { cursor: pointer; }
 .datos-bar { display:flex; gap:8px; align-items:center; }
 .datos-bar .btn-sm { font-size: 11px; }
 
+.mobile-top, .bottom-nav { display: none; }
+
 @media (max-width: 768px) {
-  .sidebar { width: 60px; }
-  .sidebar-logo, .nav-btn span:last-child, .sidebar-footer p { display: none; }
-  .nav-btn { justify-content: center; padding: 12px; }
-  .main { margin-left: 60px; padding: 16px; max-width: calc(100vw - 60px); }
-  .cards-grid { grid-template-columns: 1fr 1fr; }
+  body { font-size: 14px; }
+  .sidebar { display: none; }
+  .layout { display: block; }
+  .main { margin-left: 0; max-width: 100%; padding: 12px 12px calc(84px + env(safe-area-inset-bottom)); }
+
+  /* Barra superior */
+  .mobile-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    position: sticky; top: 0; z-index: 20; background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+  }
+  .mobile-top h1 { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -.3px; white-space: nowrap; }
+  .mobile-top .mt-right { display: flex; align-items: center; gap: 6px; }
+  .mobile-top .mt-saldo { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 100px; white-space: nowrap; }
+  .mobile-top .btn-sm { padding: 5px 8px; font-size: 13px; }
+
+  /* Barra inferior tipo app */
+  .bottom-nav {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 4px 2px calc(4px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 16px rgba(0,0,0,.05);
+  }
+  .bottom-nav button {
+    flex: 1; min-width: 0; border: none; background: none; display: flex; flex-direction: column;
+    align-items: center; gap: 2px; padding: 6px 0; border-radius: 10px; color: var(--t2);
+    font-size: 9.5px; font-weight: 500;
+  }
+  .bottom-nav button .bn-ic { font-size: 19px; line-height: 1; }
+  .bottom-nav button .bn-lb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .bottom-nav button.active { background: var(--green-bg); color: var(--green); }
+
+  .mes-bar { padding: 8px 10px; margin-bottom: 14px; gap: 8px; justify-content: space-between; }
+  .mes-label { min-width: 0; font-size: 15px; }
+  .btn-mes { padding: 6px 14px; }
+
+  .ph { flex-direction: row; align-items: center; margin-bottom: 14px; }
+  .pt { font-size: 18px; }
+  .ph .btn { padding: 7px 11px; font-size: 12px; }
+
+  /* Tarjetas de resumen mas compactas */
+  .cards-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .card { padding: 11px 12px; }
+  .card-value { font-size: 18px; letter-spacing: -.5px; word-break: break-all; }
+  .card-label { font-size: 9.5px; }
+
+  /* Todas las rejillas fijas pasan a una columna */
+  .main [style*="grid-template-columns"] { grid-template-columns: 1fr !important; gap: 8px !important; }
+  /* Las de 3 tarjetas (y las de 2 tarjetas) se vuelven renglones: etiqueta a la izquierda, monto a la derecha */
+  .main [style*="repeat(3,1fr)"] > div,
+  .main [style*="grid-template-columns:1fr 1fr"] > .card {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px;
+  }
+  .main [style*="repeat(3,1fr)"] > div > div,
+  .main [style*="grid-template-columns:1fr 1fr"] > .card > div { margin: 0 !important; }
+  .main [style*="repeat(3,1fr)"] .card-value,
+  .main [style*="grid-template-columns:1fr 1fr"] > .card .card-value { font-size: 17px; }
+  .main [style*="repeat(3,1fr)"] { margin-bottom: 14px !important; }
+
+  .saldo-bar { padding: 14px 16px; }
+  .saldo-bar > div:last-child { font-size: 19px !important; }
+
+  .row-item { padding: 10px 12px; gap: 8px; }
   .form-row { grid-template-columns: 1fr; }
-  .ph { flex-direction: column; align-items: flex-start; }
+  input[type=text], input[type=number], input[type=date], select { font-size: 16px; padding: 10px 12px; } /* 16px evita el zoom de iPhone */
+  .modal-bg { align-items: flex-end; padding: 0; }
+  .modal-box { width: 100%; max-width: 100%; border-radius: 18px 18px 0 0; max-height: 88vh; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
+  .toast { left: 12px; right: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); max-width: none; text-align: center; }
+  .empty-big { padding: 36px 16px; }
 }
 </style>
 </head>
@@ -177,6 +243,15 @@ select { cursor: pointer; }
     </div>
   </nav>
 
+  <header class="mobile-top">
+    <h1>💰 Mi Presupuesto</h1>
+    <div class="mt-right">
+      <span class="mt-saldo" id="saldoMiniMovil">—</span>
+      <button class="btn btn-sm" onclick="App.exportarDatos()" title="Descargar respaldo" aria-label="Descargar respaldo">⬇</button>
+      <button class="btn btn-sm" onclick="App.importarDatos()" title="Cargar respaldo" aria-label="Cargar respaldo">⬆</button>
+    </div>
+  </header>
+
   <main class="main">
     <div class="mes-bar">
       <button class="btn-mes" onclick="App.cambiarMes(-1)">&#8592;</button>
@@ -185,6 +260,7 @@ select { cursor: pointer; }
     </div>
     <div id="pageContent"></div>
   </main>
+  <nav class="bottom-nav" id="bottomNav"></nav>
 </div>
 
 <input type="file" id="fileImport" accept="application/json" style="display:none">
@@ -312,6 +388,10 @@ function renderNav() {
   document.getElementById('navItems').innerHTML = NAV_ITEMS.map(n =>
     `<button class="nav-btn ${page === n.id ? 'active' : ''}" onclick="App.goPage('${n.id}')"><span>${n.icon}</span><span>${n.label}</span></button>`
   ).join('');
+  const bn = document.getElementById('bottomNav');
+  if (bn) bn.innerHTML = NAV_ITEMS.map(n =>
+    `<button class="${page === n.id ? 'active' : ''}" onclick="App.goPage('${n.id}')"><span class="bn-ic">${n.icon}</span><span class="bn-lb">${n.label === 'Presupuesto' ? 'Presup.' : n.label}</span></button>`
+  ).join('');
 }
 
 function renderSaldoMini() {
@@ -324,6 +404,12 @@ function renderSaldoMini() {
   const valEl = document.getElementById('saldoMiniValor');
   valEl.style.color = pos ? 'var(--green)' : 'var(--red)';
   valEl.textContent = (ti > 0 || tg > 0) ? (pos ? '+' : '') + new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 }).format(saldo) : '—';
+  const mov = document.getElementById('saldoMiniMovil');
+  if (mov) {
+    mov.textContent = valEl.textContent;
+    mov.style.background = pos ? 'var(--green-bg)' : 'var(--red-bg)';
+    mov.style.color = pos ? 'var(--green)' : 'var(--red)';
+  }
 }
 
 /* ------------------------------ DASHBOARD -------------------------------- */
@@ -727,7 +813,7 @@ function render() {
 
 /* --------------------------------- ACTIONS -------------------------------- */
 const App = {
-  goPage(p) { page = p; openCard = null; render(); },
+  goPage(p) { page = p; openCard = null; render(); window.scrollTo(0, 0); },
   cambiarMes(dir) {
     let m = cursor.month + dir, y = cursor.year;
     if (m > 11) { m = 0; y++; } if (m < 0) { m = 11; y--; }
